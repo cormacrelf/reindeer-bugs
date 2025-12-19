@@ -1,0 +1,11 @@
+[package]
+name = "dep1"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+abc = ["dep:libc"]
+def = []
+
+[dependencies]
+libc = {version = "0.2.178", optional = true }

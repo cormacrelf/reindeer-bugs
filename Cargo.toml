@@ -1,0 +1,14 @@
+[package]
+name = "reindeer-missing-features"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+members = [".", "dep1"]
+
+[features]
+abc = ["dep1/abc"]
+def = ["dep1/def"]
+
+[dependencies]
+dep1 = { path = "dep1", version = "*" }

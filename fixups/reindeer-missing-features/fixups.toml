@@ -1,0 +1,4 @@
+['cfg(custom_config = "abc")']
+features = ["abc"]
+['cfg(custom_config = "def")']
+features = ["def"]
