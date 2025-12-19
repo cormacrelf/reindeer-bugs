@@ -12,3 +12,6 @@ def = ["dep1/def"]
 
 [dependencies]
 dep1 = { path = "dep1", version = "*" }
+
+[target.'cfg(custom_config = "abc")'.dependencies]
+dep1 = { path = "dep1", version = "*", features = ["abc"] }

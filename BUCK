@@ -15,6 +15,39 @@ cargo.rust_library(
     crate = "dep1",
     crate_root = "dep1/src/lib.rs",
     edition = "2024",
+    platform = {
+        "linux-abc": dict(
+            features = ["abc"],
+            deps = [":libc-0.2.178"],
+        ),
+    },
+    visibility = [],
+)
+
+alias(
+    name = "libc",
+    actual = ":libc-0.2.178",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "libc-0.2.178.crate",
+    sha256 = "37c93d8daa9d8a012fd8ab92f088405fb202ea0b6ab73ee2482ae66af4f42091",
+    strip_prefix = "libc-0.2.178",
+    urls = ["https://static.crates.io/crates/libc/0.2.178/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "libc-0.2.178",
+    srcs = [":libc-0.2.178.crate"],
+    crate = "libc",
+    crate_root = "libc-0.2.178.crate/src/lib.rs",
+    edition = "2021",
+    features = [
+        "default",
+        "std",
+    ],
     visibility = [],
 )
 
