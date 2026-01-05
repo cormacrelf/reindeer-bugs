@@ -1,0 +1,18 @@
+buildscript.run = false
+omit_deps = ["cc", "pkg-config"]
+
+[['cfg(custom_config = "abc")'.cxx_library]]
+headers = ["bzip2-1.0.8/*.h"]
+name = "bzip2"
+preprocessor_flags = ["-D_FILE_OFFSET_BITS=64", "-DBZ_NO_STDIO", "-DABC"]
+srcs = [
+  "bzip2-1.0.8/huffman.c",
+]
+
+[['cfg(custom_config = "def")'.cxx_library]]
+headers = ["bzip2-1.0.8/*.h"]
+name = "bzip2"
+preprocessor_flags = ["-D_FILE_OFFSET_BITS=64", "-DBZ_NO_STDIO", "-DDEF"]
+srcs = [
+  "bzip2-1.0.8/blocksort.c",
+]

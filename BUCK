@@ -4,6 +4,71 @@ load("@prelude//rust:cargo_buildscript.bzl", "buildscript_run")
 load("@prelude//rust:cargo_package.bzl", "cargo")
 
 alias(
+    name = "bzip2",
+    actual = ":bzip2-0.4.4",
+    visibility = ["PUBLIC"],
+)
+
+http_archive(
+    name = "bzip2-0.4.4.crate",
+    sha256 = "bdb116a6ef3f6c3698828873ad02c3014b3c85cadb88496095628e3ef1e347f8",
+    strip_prefix = "bzip2-0.4.4",
+    urls = ["https://static.crates.io/crates/bzip2/0.4.4/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "bzip2-0.4.4",
+    srcs = [":bzip2-0.4.4.crate"],
+    crate = "bzip2",
+    crate_root = "bzip2-0.4.4.crate/src/lib.rs",
+    edition = "2015",
+    visibility = [],
+    deps = [
+        ":bzip2-sys-0.1.13+1.0.8",
+        ":libc-0.2.178",
+    ],
+)
+
+http_archive(
+    name = "bzip2-sys-0.1.13+1.0.8.crate",
+    sha256 = "225bff33b2141874fe80d71e07d6eec4f85c5c216453dd96388240f96e1acc14",
+    strip_prefix = "bzip2-sys-0.1.13+1.0.8",
+    sub_targets = [
+        "bzip2-1.0.8/blocksort.c",
+        "bzip2-1.0.8/bzlib.h",
+        "bzip2-1.0.8/bzlib_private.h",
+    ],
+    urls = ["https://static.crates.io/crates/bzip2-sys/0.1.13+1.0.8/download"],
+    visibility = [],
+)
+
+cargo.rust_library(
+    name = "bzip2-sys-0.1.13+1.0.8",
+    srcs = [":bzip2-sys-0.1.13+1.0.8.crate"],
+    crate = "bzip2_sys",
+    crate_root = "bzip2-sys-0.1.13+1.0.8.crate/lib.rs",
+    edition = "2015",
+    visibility = [],
+    deps = [":bzip2-sys-0.1.13+1.0.8-bzip2"],
+)
+
+cxx_library(
+    name = "bzip2-sys-0.1.13+1.0.8-bzip2",
+    srcs = [":bzip2-sys-0.1.13+1.0.8.crate[bzip2-1.0.8/blocksort.c]"],
+    headers = [
+        ":bzip2-sys-0.1.13+1.0.8.crate[bzip2-1.0.8/bzlib.h]",
+        ":bzip2-sys-0.1.13+1.0.8.crate[bzip2-1.0.8/bzlib_private.h]",
+    ],
+    preprocessor_flags = [
+        "-D_FILE_OFFSET_BITS=64",
+        "-DBZ_NO_STDIO",
+        "-DDEF",
+    ],
+    visibility = [],
+)
+
+alias(
     name = "dep1",
     actual = ":dep1-0.1.0",
     visibility = ["PUBLIC"],
@@ -22,6 +87,7 @@ cargo.rust_library(
         ),
     },
     visibility = [],
+    deps = [":bzip2-0.4.4"],
 )
 
 alias(

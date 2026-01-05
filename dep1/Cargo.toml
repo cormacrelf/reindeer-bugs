@@ -9,3 +9,4 @@ def = []
 
 [dependencies]
 libc = {version = "0.2.178", optional = true }
+bzip2 = {version = "=0.4.4"}
